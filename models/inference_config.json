@@ -1,0 +1,24 @@
+{
+  "version": 5,
+  "taxonomy": "three_way",
+  "multiclass_softmax": true,
+  "architecture": "theraly_minilm_mlp_onnx",
+  "bert_base": "sentence-transformers/all-MiniLM-L6-v2",
+  "xenova_tokenizer_fallback": "Xenova/all-MiniLM-L6-v2",
+  "labels": [
+    "safe",
+    "toxic_harmful",
+    "off_platform"
+  ],
+  "thresholds": [],
+  "max_length": 128,
+  "onnx": {
+    "int8": "moderation_int8.onnx"
+  },
+  "preferred_variant": "int8",
+  "export_note": "Replit pack: INT8 only. Retrain in monorepo and re-run node tools/replit-export-sync.mjs to refresh.",
+  "metrics": {
+    "accuracy": 0.9049862583431488,
+    "macro_f1": 0.904703774941229
+  }
+}

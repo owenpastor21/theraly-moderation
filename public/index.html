@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Theraly moderation (export demo)</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; }
+      textarea { width: 100%; min-height: 6rem; }
+      pre { background: #111; color: #eee; padding: 1rem; overflow: auto; font-size: 0.85rem; }
+      button { padding: 0.5rem 1rem; cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <h1>Theraly 3-way moderation (demo)</h1>
+    <p>Calls <code>POST /api/classify</code> on the same Replit host.</p>
+    <textarea id="t" placeholder="Paste a short comment…"></textarea>
+    <p><button type="button" id="go">Classify</button></p>
+    <pre id="out">{}</pre>
+    <script>
+      document.getElementById("go").onclick = async () => {
+        const text = document.getElementById("t").value;
+        const res = await fetch("/api/classify", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text }),
+        });
+        const j = await res.json();
+        document.getElementById("out").textContent = JSON.stringify(j, null, 2);
+      };
+    </script>
+  </body>
+</html>
